@@ -47,7 +47,7 @@ TextStyle vEncabezados({double sizeTex = 24.0, Color colorTex = Colors.black})
 class ContVentana extends State<Pagina1>
 {
   int _indexP = 0;
-  List<Widget> _paginas = [
+  final List<Widget> _paginas = [
     Inicio(),
     Pagina2(),
     Pagina3()

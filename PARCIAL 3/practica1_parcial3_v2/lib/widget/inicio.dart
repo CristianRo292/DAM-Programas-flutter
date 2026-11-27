@@ -44,12 +44,15 @@ TextStyle vEncabezados({double sizeTex = 24.0, Color colorTex = Colors.black})
 class Clase extends State<Inicio>
 {
   int _index = 0;
+  final List<String> _titulos = ["Telefono ", "Correo", "Precios"];
+
+  
 
   Widget build(BuildContext context)
   {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Practica 1"),
+        title: Text(_titulos[_index]),
         backgroundColor: Colors.greenAccent,
       ),
       body: _index == 0 ? Izquierda(): (_index == 1 ? Centro(): Derecho()),

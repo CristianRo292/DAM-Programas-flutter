@@ -28,6 +28,15 @@ class Disenio extends State<Formulario>
     }
     return null;
   }
+   void _snackbarNot({String contenido = "Error"})
+  {
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(contenido),
+          behavior: SnackBarBehavior.floating,
+          )
+      );
+  }
 
   @override
   Widget build (BuildContext context)
@@ -74,25 +83,30 @@ class Disenio extends State<Formulario>
                   )
               ),
               SizedBox(height: 8,),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: ()
-                  {
-                    if (_keyForm.currentState?.validate() ?? false)
-                    {
-                
-                    }
-                    else
-                    {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Ingresa los datos correctos"))
-                      );
-                    }
-                  }, 
-                  child: Text("Aceptar")
-                  ),
-              )
+              Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: ()
+                          {
+                            if (_keyForm.currentState?.validate() ?? false)
+                            {
+
+                            }
+                            else 
+                            {
+                              _snackbarNot(contenido: "Ingresa los datos correctos");
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.lightGreen,
+                            foregroundColor: Colors.white
+                          ) , 
+                          child: Text("Validar"),
+                        ),
+                      ),
+                    )
             ],
           )
         ),

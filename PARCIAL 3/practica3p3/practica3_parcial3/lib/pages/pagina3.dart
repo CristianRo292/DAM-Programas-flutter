@@ -69,7 +69,7 @@ class ContVentana extends State<Pagina3>
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Container(
+                      child: SizedBox(
                         width: double.infinity,
                         child: TextFormField(
                           validator: _VPresio,
@@ -100,12 +100,12 @@ class ContVentana extends State<Pagina3>
                             {
                               _snackbarNot(contenido: "Ingresa los datos correctos");
                             }
-                          }, 
-                          child: Text("Validar"),
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.lightGreen,
                             foregroundColor: Colors.white
-                          ) ,
+                          ) , 
+                          child: Text("Validar"),
                         ),
                       ),
                     )

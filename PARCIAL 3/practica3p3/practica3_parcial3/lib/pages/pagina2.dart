@@ -71,7 +71,7 @@ class ContVentana extends State<Pagina2>
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Container(
+                      child: SizedBox(
                         width: double.infinity,
                         child: TextFormField(
                         // controller: correoCtr,
@@ -102,12 +102,12 @@ class ContVentana extends State<Pagina2>
                             {
                               _snackbarNot(contenido: "Ingresa los datos correctos");
                             }
-                          }, 
-                          child: Text("Validar"),
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.lightGreen,
                             foregroundColor: Colors.white
-                          ) ,
+                          ) , 
+                          child: Text("Validar"),
                         ),
                       ),
                     )
